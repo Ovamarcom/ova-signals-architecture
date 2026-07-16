@@ -80,19 +80,21 @@ flowchart LR
   whatever remains at the final stop or trailing stop.
 - **The close path is atomic.** A trade transitions to a closed state exactly
   once. No double-credit, no half-closed limbo if the process restarts.
-- **Confidence is calibrated, not asserted.** A "70%" tag should mean roughly 70%
-  of such calls resolve favorably. See
-  [`examples/confidence_calibration.py`](examples/confidence_calibration.py).
+- **Confidence is calibrated, not asserted.** Confidence scores are checked
+  against realized outcomes rather than taken at face value. The calibration
+  mechanism itself is intentionally not detailed here.
 
 ## Examples in this repo
 
 | File | Pattern demonstrated |
 | --- | --- |
-| [`examples/r_accounting.py`](examples/r_accounting.py) | Exit-based R with partial fills, with asserts on fake trades |
-| [`examples/trailing_ladder.py`](examples/trailing_ladder.py) | Trailing-stop ladder as a state machine over a fake price series |
-| [`examples/confidence_calibration.py`](examples/confidence_calibration.py) | Calibrating a confidence score against realized outcomes (fake data) |
+| [`examples/r_accounting.py`](examples/r_accounting.py) | Exit-based R with partial fills, with asserts on fake trades (runnable) |
+| [`examples/trailing_ladder.py`](examples/trailing_ladder.py) | Interface stub only — signatures + one-line docstrings, no implementation |
+| [`examples/confidence_calibration.py`](examples/confidence_calibration.py) | Interface stub only — signatures + one-line docstrings, no implementation |
 
-Each script is standalone, stdlib-only, and runs with `python3 examples/<name>.py`.
+`r_accounting.py` is standalone and stdlib-only (`python3 examples/r_accounting.py`).
+The other two are published as **interface stubs** — their internals are
+intentionally withheld.
 
 ## What I'd do differently
 
@@ -121,6 +123,8 @@ paramètre de stratégie, aucun secret n'y figure. Réalisé dans le cadre de mo
 travail chez OVA MARCOM (agence marketing digital & Web3) —
 [ovamarcom.tech](https://ovamarcom.tech).
 
-*Conçu et maintenu par Med Amine Abderrahman Ettalhaoui — Partner @ OVA MARCOM · [LinkedIn](https://www.linkedin.com/in/abderrahman-ettalhaoui-2a9891238/)*
+*Conçu et maintenu par Abderrahman Ettalhaoui — Partner @ OVA MARCOM · [LinkedIn](https://www.linkedin.com/in/abderrahman-ettalhaoui-2a9891238)*
+
+Contact: contact@ovamarcom.tech · https://ovamarcom.tech
 
 <!-- TODO: screenshot -->
