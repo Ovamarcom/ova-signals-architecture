@@ -21,7 +21,7 @@ A production system that delivers crypto trading signals to a Telegram audience
 and tracks their outcomes. Verified characteristics of the real system:
 
 - Spot-only signals.
-- ~560+ subscribers.
+- 560+ subscribers.
 - Bilingual message formatting.
 - 4-target take-profit structure (TP1–TP4).
 - Calibrated confidence scoring.
