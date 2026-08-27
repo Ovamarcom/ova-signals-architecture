@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  r-accounting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Only the runnable example. trailing_ladder.py and
+      # confidence_calibration.py are interface stubs (NotImplementedError)
+      # and are intentionally not executed.
+      - name: Run r_accounting.py (self-asserting)
+        run: python3 examples/r_accounting.py
