@@ -174,6 +174,44 @@ rewrite history.
 
 ---
 
+## Sample validity — which trades are allowed to count
+
+The three bug classes above are about computing each trade's R correctly. A
+separate, equally common failure is computing every trade correctly and then
+aggregating over the **wrong set of trades**. Per-trade accuracy does not save
+an aggregate whose denominator was chosen after the fact.
+
+The rules the measurement pipeline follows:
+
+- **The sample is defined by publication, not by outcome.** A trade enters the
+  sample the moment it is published to the audience, and it never leaves. There
+  is no "invalidated", "cancelled after entry", or "doesn't count" status that
+  can be applied once the result is known.
+- **Unfilled signals are reported separately, never silently dropped.** A
+  published signal whose entry was never reached is a distinct category with its
+  own count. Folding it into the denominator or discarding it are both choices
+  that change the headline number; the honest option is to show it.
+- **Every open trade is still in the sample.** Reporting only closed trades
+  lets a losing open position sit outside the aggregate indefinitely. Open trades
+  are counted, with their unrealized state shown as such.
+- **No window selection by result.** A reporting window (weekly, monthly, since
+  inception) is fixed in advance. Picking the start date that produces the best
+  curve is the same act as crediting a touched target: it reports something the
+  audience did not experience.
+- **Exclusions are logged, not applied.** If a trade genuinely must be excluded
+  (a publishing error, a duplicate), the exclusion is a recorded event with a
+  reason and a timestamp, and the aggregate is reproducible both with and
+  without it.
+
+This is enforced structurally rather than by policy: the aggregate is computed
+by a replay over the append-only event log, so the only way to remove a trade
+is to append an explicit exclusion event that the replay will show.
+
+**The durable lesson.** Correct R on a curated sample is still a fiction. The
+question "which trades count?" must be answered before any of them close.
+
+---
+
 ## How to tell if a channel's numbers are honest
 
 A checklist that falls out of the three bugs above:
@@ -187,6 +225,9 @@ A checklist that falls out of the three bugs above:
    trades.
 5. **Reproducibility** — every historical number can be re-derived from raw price
    data by a replay harness. If it can't be reproduced, it can't be trusted.
+6. **Sample fixed by publication** — every published signal stays in the
+   sample; unfilled and open trades are shown, not dropped; exclusions are
+   logged events.
 
 If a public channel can't satisfy these, its headline win-rate is decorative.
 
