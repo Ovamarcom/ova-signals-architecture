@@ -1,5 +1,7 @@
 # ova-signals-architecture
 
+[![test](https://github.com/Ovamarcom/ova-signals-architecture/actions/workflows/test.yml/badge.svg)](https://github.com/Ovamarcom/ova-signals-architecture/actions/workflows/test.yml)
+
 Architecture notes and standalone code examples for a Telegram crypto-signal
 **delivery and measurement system**. This repository documents *engineering
 patterns* — message formatting, R accounting, trailing-stop state machines, and
